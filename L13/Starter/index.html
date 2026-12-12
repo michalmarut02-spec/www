@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Album kolekcjonerski</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Album kolekcjonerski</h1>
+  <button id="draw-btn">Losuj naklejkę</button>
+  <table id="album">
+    <tr><th>Nr</th><th>Naklejka</th></tr>
+  </table>
+  <script>
+   let stickers = [ "Lew", "Panda", "Delfin", 
+                    "Orzeł", "Tygrys", "kot",
+                    "Koala", "Wilk", "Pies"
+                    
+                   ];
+    //console.log(stickers[5]);
+    //console.log(stickers.length);
+
+    function drawSticker() {
+      let index=Math.floor(Math.random()*stickers.length);
+      return stickers[index];
+    }
+    //console.log(drawSticker());
+    let counter=0;
+    let table=document.getElementById("album");
+    function addToAlbum() {
+      let sticker=drawSticker();
+      counter=counter+1;
+      let row=table.insertRow();
+      row.insertCell().textContent=counter;
+      row.insertCell().textContent=sticker;
+    } 
+    let btn=document.getElementById("draw-btn");
+    btn.addEventListener("click", addToAlbum);
+    
+  </script>
+ </body>
+</html>
